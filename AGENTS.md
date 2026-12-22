@@ -8,7 +8,7 @@ installation and package scripts.
   Plausible script in the document head.
 - `src/app/favicon.ico` and `src/app/robots.ts` provide the root favicon and
   robots file.
-- `src/config/fonts.ts` configures Zodiak, Cabinet Grotesk, and IBM Plex Mono.
+- `src/styles/fonts.ts` configures Zodiak, Cabinet Grotesk, and IBM Plex Mono.
   Tailwind and the base styles are in `src/styles/globals.css`.
 - `e2e/home.spec.ts` checks the homepage, analytics markup, and route cleanup.
 

@@ -11,9 +11,14 @@ test("the homepage shows the introduction and loads Plausible in the head", asyn
 
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(
-    page.getByRole("heading", { name: "Hey, I’m Kutay!" }),
-  ).toBeVisible();
+  const heading = page.getByRole("heading", { name: "Hey, I’m Kutay!" });
+  await expect(heading).toBeVisible();
+  await expect(heading).toHaveCSS("font-family", /zodiak/i);
+  await expect(heading).toHaveCSS("font-weight", "300");
+  await expect(heading.getByText("Kutay", { exact: true })).toHaveCSS(
+    "font-style",
+    "italic",
+  );
   await expect(page.getByRole("main").getByRole("paragraph")).toContainText(
     "mathematics, computer science, and the patterns that connect them",
   );

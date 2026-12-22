@@ -11,11 +11,11 @@ export const plex = IBM_Plex_Mono({
 export const zodiak = localFont({
   src: [
     {
-      path: "../styles/fonts/zodiak/Zodiak-Variable.woff2",
+      path: "./fonts/zodiak/Zodiak-Variable.woff2",
       style: "normal",
     },
     {
-      path: "../styles/fonts/zodiak/Zodiak-VariableItalic.woff2",
+      path: "./fonts/zodiak/Zodiak-VariableItalic.woff2",
       style: "italic",
     },
   ],
@@ -25,7 +25,7 @@ export const zodiak = localFont({
 export const cabinetGrotesk = localFont({
   src: [
     {
-      path: "../styles/fonts/cabinet-grotesk/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2",
+      path: "./fonts/cabinet-grotesk/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2",
       style: "normal",
     },
   ],

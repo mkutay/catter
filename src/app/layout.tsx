@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { cabinetGrotesk, plex, zodiak } from "@/config/fonts";
+import { cabinetGrotesk, plex, zodiak } from "@/styles/fonts";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Mehmet Kutay Bozkurt",
-  description: "The personal site of Mehmet Kutay Bozkurt.",
+  title: "Kutay",
 };
 
 export default function RootLayout({
@@ -22,7 +21,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${zodiak.variable} ${cabinetGrotesk.variable} ${plex.variable}`}
+        className={`${zodiak.variable} ${cabinetGrotesk.variable} ${plex.variable} text-foreground bg-background font-body`}
       >
         {children}
       </body>
