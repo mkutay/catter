@@ -3,7 +3,7 @@
   "version": "37",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname localhost",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "check": "biome check . --write",
