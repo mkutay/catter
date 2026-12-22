@@ -3,7 +3,7 @@
 Catter is a single-page Next.js App Router site. Use Bun for dependency installation and package scripts.
 
 - `src/app/page.tsx` contains the homepage copy and layout.
-- `src/app/layout.tsx` contains page metadata, font setup, and the production Plausible script in the document head.
+- `src/app/layout.tsx` contains page metadata and font setup.
 - `src/app/favicon.ico` and `src/app/robots.ts` provide the root favicon and robots file.
 - `src/styles/fonts.ts` configures Zodiak, Cabinet Grotesk, and IBM Plex Mono. Tailwind and the base styles are in `src/styles/globals.css`.
 
