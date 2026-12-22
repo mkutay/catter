@@ -1,23 +1,9 @@
-import withPlaiceholder from "@plaiceholder/next";
-
-import "./src/env.ts";
-
-const isProduction = process.env.NODE_ENV === "production";
-
-/** @type {import('next').NextConfig} */
+/** @type {import("next").NextConfig} */
 const nextConfig = {
   output: "standalone",
-  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
-  turbopack: {},
   images: {
-    qualities: [75],
-    ...(isProduction
-      ? {
-          loader: "custom",
-          loaderFile: "./next-images-loader.js",
-        }
-      : {}),
+    unoptimized: true,
   },
 };
 
-export default withPlaiceholder(nextConfig);
+export default nextConfig;

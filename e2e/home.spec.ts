@@ -1,26 +1,57 @@
 import { expect, test } from "@playwright/test";
 
-test("home page loads and displays posts", async ({ page }) => {
-  await page.goto("/");
+const plausibleScript = "https://pl.mkutay.dev/js/plausible.js";
 
-  // Verify Heading
-  await expect(page.getByText("Hey, I'm Kutay!")).toBeVisible();
+test("the homepage shows the introduction and loads Plausible in the head", async ({
+  page,
+}) => {
+  await page.route(plausibleScript, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: "" }),
+  );
 
-  // Verify Post rendering
-  const postLinks = page.locator("a[href^='/posts/']");
-  await expect(postLinks.first()).toBeVisible();
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(
+    page.getByRole("heading", { name: "Hey, I’m Kutay!" }),
+  ).toBeVisible();
+  await expect(page.getByRole("main").getByRole("paragraph")).toContainText(
+    "mathematics, computer science, and the patterns that connect them",
+  );
 
-  // Verify images in posts
-  const images = page.locator("img[alt*='post cover image']");
-  await expect(images.first()).toBeVisible();
+  await expect(
+    page.locator(`head script[src="${plausibleScript}"]`),
+  ).toHaveAttribute("data-domain", "mkutay.dev");
 
-  // Verify Views
-  const views = page.locator("text=/\\d+ views?/");
-  await expect(views.first()).toBeVisible();
+  await expect(page.locator('head link[rel="icon"]')).toHaveAttribute(
+    "href",
+    /^\/favicon\.ico(?:\?|$)/,
+  );
+});
 
-  // Verify navigation to a post
-  const firstPost = postLinks.first();
-  const href = await firstPost.getAttribute("href");
-  await firstPost.click();
-  await expect(page).toHaveURL(new RegExp(href as string));
+test("the favicon and robots file are available", async ({ request }) => {
+  expect(await request.get("/favicon.ico")).toBeOK();
+  const robots = await request.get("/robots.txt");
+  expect(robots).toBeOK();
+  const rules = await robots.text();
+  expect(rules).toContain("Allow: /");
+  expect(rules).not.toContain("Sitemap:");
+});
+
+test("old pages and endpoints return 404", async ({ request }) => {
+  const paths = [
+    "/about",
+    "/admin",
+    "/guestbook",
+    "/posts",
+    "/projects",
+    "/tags",
+    "/feed.xml",
+    "/sitemap.xml",
+    "/api/health",
+    "/api/views",
+    "/images/favicon.png",
+  ];
+  for (const path of paths) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });

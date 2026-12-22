@@ -32,8 +32,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "NODE_ENV=test bun run start",
+    command: "bun run start",
     url: "http://localhost:3000",
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
   },
 });
