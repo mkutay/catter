@@ -10,11 +10,10 @@ installation and package scripts.
   robots file.
 - `src/styles/fonts.ts` configures Zodiak, Cabinet Grotesk, and IBM Plex Mono.
   Tailwind and the base styles are in `src/styles/globals.css`.
-- `e2e/home.spec.ts` checks the homepage, analytics markup, and route cleanup.
 
 Install with `bun install --frozen-lockfile`. Run `bun run check` for Biome and
-`bun run typecheck` for TypeScript. Run `bun run build` before `bun run e2e`
-because Playwright uses the production server.
+`bun run typecheck` for TypeScript. Use `bun run build` to verify the production
+build.
 
 The Dockerfile serves the standalone build on port `3000`. The Docker and
 Coolify health checks use `/`.

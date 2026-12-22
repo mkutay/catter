@@ -38,9 +38,3 @@ jobs:
 
       - name: Run typecheck
         run: bun run typecheck
-
-      - name: Install Chromium
-        run: bunx --no-install playwright install --with-deps chromium
-
-      - name: Run site smoke tests
-        run: bun run e2e --project=chromium

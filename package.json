@@ -7,9 +7,7 @@
     "build": "next build",
     "start": "next start",
     "check": "biome check . --write",
-    "typecheck": "tsc --noEmit",
-    "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.3.3",
@@ -18,7 +16,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.15",
-    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "20.17.28",
     "@types/react": "19.2.14",

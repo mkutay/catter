@@ -17,11 +17,7 @@ Open http://localhost:3000.
 bun run check
 bun run typecheck
 bun run build
-bun run e2e
 ```
-
-Playwright uses the production build. Install the browser binaries with
-`bunx playwright install` if needed.
 
 ## Deployment
 
