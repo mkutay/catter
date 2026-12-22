@@ -3,7 +3,7 @@
   "version": "37",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname localhost",
     "build": "next build",
     "start": "next start",
     "check": "biome check . --write",
@@ -23,9 +23,5 @@
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
     "typescript": "5.8.2"
-  },
-  "overrides": {
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3"
   }
 }
